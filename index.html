@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en" style="height: 100%;">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology Activities - 6th Grade</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      height: 100%;
+      overflow: auto;
+      background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 50%, #5a189a 100%);
+      color: white;
+    }
+    
+    #app { min-height: 100%; width: 100%; }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    
+    .header {
+      text-center;
+      margin-bottom: 2.5rem;
+    }
+    
+    .main-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #67e8f9, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    
+    .subtitle {
+      color: #67e8f9;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .main-title {
+        font-size: 3rem;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .card {
+      background: rgba(74, 95, 133, 0.4);
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+      border-color: rgba(0, 212, 255, 0.6);
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .card-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    
+    .card-label {
+      font-size: 0.75rem;
+      color: #67e8f9;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+    }
+    
+    .card-desc {
+      color: #9ca3af;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+    
+    .card-link {
+      color: #67e8f9;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #00d4ff 0%, #0096c7 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #00e5ff 0%, #00b4d8 100%);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid #00d4ff;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(0, 212, 255, 0.1);
+    }
+    
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 768px) {
+      .vocab-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .vocab-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    
+    .vocab-emoji {
+      font-size: 1.5rem;
+    }
+    
+    .vocab-word {
+      font-size: 0.875rem;
+      color: #67e8f9;
+      margin-top: 0.25rem;
+    }
+    
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.5rem;
+      transition: color 0.3s ease;
+    }
+    
+    .back-btn:hover {
+      color: white;
+    }
+    
+    .activity-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .activity-title-section {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .score-section {
+      text-align: right;
+    }
+    
+    .score-label {
+      font-size: 0.875rem;
+      color: #9ca3af;
+    }
+    
+    .score-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #67e8f9;
+    }
+    
+    .progress-bar {
+      height: 0.5rem;
+      background: #374151;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+      transition: width 0.5s ease;
+    }
+    
+    .question-box {
+      background: rgba(74, 95, 133, 0.4);
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .option-btn {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      color: white;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .option-btn:hover:not(:disabled) {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: #00d4ff;
+    }
+    
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.3);
+      border-color: #10b981;
+    }
+    
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: #ef4444;
+    }
+    
+    .input-field {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      color: #67e8f9;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      text-align: center;
+      font-size: 1rem;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: #00d4ff;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+    }
+    
+    .drag-item {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 44, 191, 0.2));
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(0, 212, 255, 0.5);
+      cursor: grab;
+      user-select: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+    
+    .drag-item:active {
+      cursor: grabbing;
+    }
+    
+    .drag-item.dragging {
+      opacity: 0.5;
+    }
+    
+    .drop-zone {
+      min-height: 2.5rem;
+      border: 2px dashed rgba(0, 212, 255, 0.4);
+      border-radius: 0.5rem;
+      padding: 0.5rem;
+      transition: all 0.3s ease;
+      display: inline-block;
+      min-width: 100px;
+      vertical-align: middle;
+    }
+    
+    .drop-zone.drag-over {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: #00d4ff;
+    }
+    
+    .drop-zone.filled {
+      border-style: solid;
+      background: rgba(0, 212, 255, 0.1);
+    }
+    
+    .hidden { display: none; }
+    
+    .vocab-reference {
+      max-width: 1024px;
+      margin: 3rem auto 0;
+      background: rgba(74, 95, 133, 0.4);
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+    
+    .vocab-ref-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #67e8f9;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="app"><!-- Main Menu -->
+   <div id="main-menu">
+    <div class="container">
+     <div class="header">
+      <h1 id="main-title" class="main-title">Technology Activities</h1>
+      <p id="subtitle" class="subtitle">6th Grade Primary</p>
+     </div>
+     <div class="grid">
+      <div class="card" onclick="startActivity(1)">
+       <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+         🖥️
+        </div>
+        <div>
+         <div class="card-label">
+          Activity 1
+         </div>
+         <div class="card-title">
+          Vocabulary Match
+         </div>
+        </div>
+       </div>
+       <div class="card-desc">
+        Match technology words with their images
+       </div>
+       <div class="card-link">
+        Start Activity →
+       </div>
+      </div>
+      <div class="card" onclick="startActivity(2)">
+       <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #a855f7, #ec4899);">
+         ✍️
+        </div>
+        <div>
+         <div class="card-label">
+          Activity 2
+         </div>
+         <div class="card-title">
+          Will Sentences
+         </div>
+        </div>
+       </div>
+       <div class="card-desc">
+        Complete sentences using "will" and "won't"
+       </div>
+       <div class="card-link">
+        Start Activity →
+       </div>
+      </div>
+      <div class="card" onclick="startActivity(3)">
+       <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+         🎯
+        </div>
+        <div>
+         <div class="card-label">
+          Activity 3
+         </div>
+         <div class="card-title">
+          Action Quiz
+         </div>
+        </div>
+       </div>
+       <div class="card-desc">
+        Choose the correct tech action
+       </div>
+       <div class="card-link">
+        Start Activity →
+       </div>
+      </div>
+      <div class="card" onclick="startActivity(4)">
+       <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #f97316, #dc2626);">
+         ❓
+        </div>
+        <div>
+         <div class="card-label">
+          Activity 4
+         </div>
+         <div class="card-title">
+          Will Questions
+         </div>
+        </div>
+       </div>
+       <div class="card-desc">
+        Answer questions with "Will...?" for all pronouns
+       </div>
+       <div class="card-link">
+        Start Activity →
+       </div>
+      </div>
+      <div class="card" onclick="startActivity(5)">
+       <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #eab308, #f59e0b);">
+         🔤
+        </div>
+        <div>
+         <div class="card-label">
+          Activity 5
+         </div>
+         <div class="card-title">
+          Word Scramble
+         </div>
+        </div>
+       </div>
+       <div class="card-desc">
+        Unscramble technology words
+       </div>
+       <div class="card-link">
+        Start Activity →
+       </div>
+      </div>
+      <div class="card" onclick="startActivity(6)">
+       <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #14b8a6, #06b6d4);">
+         🎮
+        </div>
+        <div>
+         <div class="card-label">
+          Activity 6
+         </div>
+         <div class="card-title">
+          Drag &amp; Drop
+         </div>
+        </div>
+       </div>
+       <div class="card-desc">
+        Complete sentences by dragging words
+       </div>
+       <div class="card-link">
+        Start Activity →
+       </div>
+      </div>
+     </div>
+     <div class="vocab-reference">
+      <div class="vocab-ref-title">
+       📚 Vocabulary Reference
+      </div>
+      <div class="vocab-grid">
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         📷
+        </div>
+        <div class="vocab-word">
+         webcam
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         🖥️
+        </div>
+        <div class="vocab-word">
+         screen
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         🔑
+        </div>
+        <div class="vocab-word">
+         password
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         💻
+        </div>
+        <div class="vocab-word">
+         laptop
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         🖱️
+        </div>
+        <div class="vocab-word">
+         mouse
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         ⌨️
+        </div>
+        <div class="vocab-word">
+         keyboard
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         🔋
+        </div>
+        <div class="vocab-word">
+         charge
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         🖨️
+        </div>
+        <div class="vocab-word">
+         print
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         📧
+        </div>
+        <div class="vocab-word">
+         email
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         ⚡
+        </div>
+        <div class="vocab-word">
+         turn on
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         📤
+        </div>
+        <div class="vocab-word">
+         upload
+        </div>
+       </div>
+       <div class="vocab-card">
+        <div class="vocab-emoji">
+         📥
+        </div>
+        <div class="vocab-word">
+         download
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Activity Container -->
+   <div id="activity-container" class="hidden"></div>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'Technology Activities',
+      subtitle: '6th Grade Primary'
+    };
+
+    let config = { ...defaultConfig };
+    let currentActivity = null;
+    let score = 0;
+    let currentQuestion = 0;
+
+    const vocabulary = [
+      { word: 'webcam', emoji: '📷' },
+      { word: 'screen', emoji: '🖥️' },
+      { word: 'password', emoji: '🔑' },
+      { word: 'laptop', emoji: '💻' },
+      { word: 'mouse', emoji: '🖱️' },
+      { word: 'keyboard', emoji: '⌨️' },
+      { word: 'charge', emoji: '🔋' },
+      { word: 'print', emoji: '🖨️' },
+      { word: 'email', emoji: '📧' },
+      { word: 'turn on', emoji: '⚡' }
+    ];
+
+    const willSentences = [
+      { sentence: 'I ___ turn on the laptop tomorrow.', answer: 'will' },
+      { sentence: 'She ___ print the document later.', answer: 'will' },
+      { sentence: 'We ___ charge the battery tonight.', answer: 'will' },
+      { sentence: 'He ___ send an email to his teacher.', answer: 'will' },
+      { sentence: 'They ___ use the webcam for the video call.', answer: 'will' },
+      { sentence: 'You ___ need a password to log in.', answer: 'will' },
+      { sentence: 'I ___ forget my password again.', answer: "won't" },
+      { sentence: 'She ___ use the mouse, she prefers the keyboard.', answer: "won't" },
+      { sentence: 'They ___ download that app, it looks dangerous.', answer: "won't" },
+      { sentence: 'He ___ share his password with anyone.', answer: "won't" }
+    ];
+
+    const actionQuestions = [
+      { question: 'What do you do to put a photo on Instagram?', correct: 'upload a photo', options: ['upload a photo', 'download an app', 'scroll down'] },
+      { question: 'What do you do to find information on Google?', correct: 'look up information', options: ['leave a comment', 'look up information', 'log onto a website'] },
+      { question: 'What do you do to get a new game on your phone?', correct: 'download an app', options: ['download an app', 'upload a photo', 'scroll down'] },
+      { question: 'What do you do to see more content on a page?', correct: 'scroll down', options: ['log onto a website', 'leave a comment', 'scroll down'] },
+      { question: 'What do you do to access your social media account?', correct: 'log onto a website', options: ['upload a photo', 'log onto a website', 'look up information'] },
+      { question: 'What do you do to share your opinion on a video?', correct: 'leave a comment', options: ['leave a comment', 'download an app', 'scroll down'] }
+    ];
+
+    const willQuestions = [
+      { pronoun: 'I', question: 'Will I upload a photo?', yesAnswer: 'Yes, I will.', noAnswer: 'No, I won\'t.' },
+      { pronoun: 'You', question: 'Will you log onto a website?', yesAnswer: 'Yes, you will.', noAnswer: 'No, you won\'t.' },
+      { pronoun: 'He', question: 'Will he look up information?', yesAnswer: 'Yes, he will.', noAnswer: 'No, he won\'t.' },
+      { pronoun: 'She', question: 'Will she download an app?', yesAnswer: 'Yes, she will.', noAnswer: 'No, she won\'t.' },
+      { pronoun: 'We', question: 'Will we scroll down?', yesAnswer: 'Yes, we will.', noAnswer: 'No, we won\'t.' },
+      { pronoun: 'They', question: 'Will they leave a comment?', yesAnswer: 'Yes, they will.', noAnswer: 'No, they won\'t.' }
+    ];
+
+    const scrambleWords = [
+      { word: 'keyboard', scrambled: 'yodbrake' },
+      { word: 'password', scrambled: 'ssworpad' },
+      { word: 'download', scrambled: 'wdnoloda' },
+      { word: 'webcam', scrambled: 'mcabew' },
+      { word: 'laptop', scrambled: 'tplaop' },
+      { word: 'screen', scrambled: 'necrse' }
+    ];
+
+    const dragSentences = [
+      { sentence: 'Tomorrow I will ___ the laptop to work.', answer: 'turn on', options: ['turn on', 'scroll down', 'print'] },
+      { sentence: 'She will ___ her homework document.', answer: 'print', options: ['print', 'webcam', 'mouse'] },
+      { sentence: 'We will need to ___ the phone battery.', answer: 'charge', options: ['charge', 'keyboard', 'email'] },
+      { sentence: 'He will type using the ___.', answer: 'keyboard', options: ['keyboard', 'screen', 'charge'] },
+      { sentence: 'They will send an ___ to the teacher.', answer: 'email', options: ['email', 'password', 'laptop'] },
+      { sentence: 'You will need your ___ to log in.', answer: 'password', options: ['password', 'mouse', 'webcam'] }
+    ];
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: () => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['main_title', cfg.main_title || defaultConfig.main_title],
+          ['subtitle', cfg.subtitle || defaultConfig.subtitle]
+        ])
+      });
+    }
+
+    function updateUI() {
+      const titleEl = document.getElementById('main-title');
+      const subtitleEl = document.getElementById('subtitle');
+      
+      if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
+      if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
+    }
+
+    function startActivity(num) {
+      currentActivity = num;
+      score = 0;
+      currentQuestion = 0;
+      
+      document.getElementById('main-menu').classList.add('hidden');
+      document.getElementById('activity-container').classList.remove('hidden');
+      
+      switch(num) {
+        case 1: renderActivity1(); break;
+        case 2: renderActivity2(); break;
+        case 3: renderActivity3(); break;
+        case 4: renderActivity4(); break;
+        case 5: renderActivity5(); break;
+        case 6: renderActivity6(); break;
+      }
+    }
+
+    function goBack() {
+      document.getElementById('main-menu').classList.remove('hidden');
+      document.getElementById('activity-container').classList.add('hidden');
+      currentActivity = null;
+    }
+
+    function renderActivityHeader(title, emoji, color) {
+      return `
+        <div class="activity-header">
+          <button onclick="goBack()" class="back-btn">
+            ← Back to Menu
+          </button>
+          <div class="activity-title-section">
+            <span style="font-size: 1.5rem;">${emoji}</span>
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: ${color};">${title}</h2>
+          </div>
+          <div class="score-section">
+            <div class="score-label">Score</div>
+            <div class="score-value" id="score-display">${score}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivity1() {
+      const shuffledVocab = [...vocabulary].sort(() => Math.random() - 0.5).slice(0, 6);
+      const shuffledOptions = [...shuffledVocab].sort(() => Math.random() - 0.5);
+      
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container">
+          ${renderActivityHeader('Vocabulary Match', '🖥️', '#00d4ff')}
+          <p style="text-align: center; color: #d1d5db; margin-bottom: 2rem;">Match each word with its correct image!</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;" id="vocab-cards">
+            ${shuffledVocab.map((item, i) => `
+              <div style="background: rgba(74, 95, 133, 0.4); border: 2px solid rgba(0, 212, 255, 0.3); border-radius: 0.75rem; padding: 1rem; text-align: center;" id="card-${i}">
+                <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">${item.emoji}</div>
+                <div class="drop-zone" data-target="${item.word}">
+                  <span style="color: #6b7280; font-size: 0.875rem;">Drop here</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 1.5rem;" id="word-bank">
+            ${shuffledOptions.map((item, i) => `
+              <div class="drag-item" draggable="true" data-word="${item.word}" id="drag-${i}">
+                ${item.word}
+              </div>
+            `).join('')}
+          </div>
+          <div id="feedback-area" style="text-align: center; margin-bottom: 1.5rem;"></div>
+          <div style="text-align: center;">
+            <button onclick="checkActivity1()" class="btn btn-primary">Check Answers</button>
+          </div>
+        </div>
+      `;
+      
+      setupDragAndDrop();
+    }
+
+    function setupDragAndDrop() {
+      const dragItems = document.querySelectorAll('.drag-item');
+      const dropZones = document.querySelectorAll('.drop-zone');
+      
+      dragItems.forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.dataset.word);
+          item.classList.add('dragging');
+        });
+        
+        item.addEventListener('dragend', () => {
+          item.classList.remove('dragging');
+        });
+      });
+      
+      dropZones.forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+        
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+        
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const word = e.dataTransfer.getData('text/plain');
+          const draggedItem = document.querySelector(`[data-word="${word}"].drag-item`);
+          
+          if (draggedItem && !zone.classList.contains('filled')) {
+            zone.innerHTML = `<span style="color: #67e8f9; font-weight: 600;">${word}</span>`;
+            zone.classList.add('filled');
+            zone.dataset.placed = word;
+            draggedItem.style.display = 'none';
+          }
+        });
+      });
+    }
+
+    function checkActivity1() {
+      const dropZones = document.querySelectorAll('.drop-zone');
+      let correct = 0;
+      
+      dropZones.forEach(zone => {
+        const target = zone.dataset.target;
+        const placed = zone.dataset.placed;
+        
+        if (target === placed) {
+          correct++;
+          zone.style.borderColor = '#10b981';
+          zone.style.background = 'rgba(16, 185, 129, 0.2)';
+        } else if (placed) {
+          zone.style.borderColor = '#ef4444';
+          zone.style.background = 'rgba(239, 68, 68, 0.2)';
+        }
+      });
+      
+      score = correct;
+      document.getElementById('score-display').textContent = score;
+      
+      const feedback = document.getElementById('feedback-area');
+      if (correct === 6) {
+        feedback.innerHTML = `<p style="color: #10b981; font-size: 1.25rem; font-weight: 700;">🎉 Perfect! All correct!</p>`;
+      } else {
+        feedback.innerHTML = `<p style="color: #eab308; font-size: 1.25rem; font-weight: 700;">You got ${correct}/6 correct!</p>`;
+      }
+    }
+
+    function renderActivity2() {
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px;">
+          ${renderActivityHeader('Will Sentences', '✍️', '#a855f7')}
+          <p style="text-align: center; color: #d1d5db; margin-bottom: 2rem;">Complete the sentences with "will" or "won't"!</p>
+          <div id="sentences-container">
+            ${willSentences.map((item, i) => `
+              <div class="question-box" id="sentence-${i}">
+                <p style="font-size: 1.125rem; margin-bottom: 0.75rem;">
+                  ${item.sentence.replace('___', `<input type="text" class="input-field" style="width: 6rem;" id="input-${i}" autocomplete="off">`)}
+                </p>
+              </div>
+            `).join('')}
+          </div>
+          <div id="feedback-area" style="text-align: center; margin: 1.5rem 0;"></div>
+          <div style="text-align: center;">
+            <button onclick="checkActivity2()" class="btn btn-primary">Check Answers</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkActivity2() {
+      let correct = 0;
+      
+      willSentences.forEach((item, i) => {
+        const input = document.getElementById(`input-${i}`);
+        const container = document.getElementById(`sentence-${i}`);
+        
+        if (input.value.toLowerCase().trim() === item.answer) {
+          correct++;
+          container.style.borderColor = '#10b981';
+          container.style.background = 'rgba(16, 185, 129, 0.1)';
+          input.style.borderColor = '#10b981';
+        } else {
+          container.style.borderColor = '#ef4444';
+          container.style.background = 'rgba(239, 68, 68, 0.1)';
+          input.style.borderColor = '#ef4444';
+        }
+        input.disabled = true;
+      });
+      
+      score = correct;
+      document.getElementById('score-display').textContent = score;
+      
+      const feedback = document.getElementById('feedback-area');
+      feedback.innerHTML = `<p style="font-size: 1.25rem; font-weight: 700; color: ${correct === 10 ? '#10b981' : '#eab308'};">
+        ${correct === 10 ? '🎉 Perfect!' : `You got ${correct}/10 correct!`}
+      </p>`;
+    }
+
+    function renderActivity3() {
+      currentQuestion = 0;
+      score = 0;
+      renderQuestion3();
+    }
+
+    function renderQuestion3() {
+      if (currentQuestion >= actionQuestions.length) {
+        showActivity3Results();
+        return;
+      }
+      
+      const q = actionQuestions[currentQuestion];
+      const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+      
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px;">
+          ${renderActivityHeader('Action Quiz', '🎯', '#22c55e')}
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${(currentQuestion / actionQuestions.length) * 100}%"></div>
+          </div>
+          <p style="text-align: center; color: #9ca3af; margin-bottom: 0.5rem;">Question ${currentQuestion + 1} of ${actionQuestions.length}</p>
+          <div class="question-box">
+            <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">${q.question}</p>
+            <div style="display: flex; flex-direction: column; gap: 1rem;" id="options-container">
+              ${shuffledOptions.map(opt => `
+                <button onclick="selectAnswer3('${opt}')" class="option-btn">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnswer3(answer) {
+      const q = actionQuestions[currentQuestion];
+      const buttons = document.querySelectorAll('#options-container button');
+      
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent.trim() === q.correct) {
+          btn.classList.add('correct');
+        } else if (btn.textContent.trim() === answer && answer !== q.correct) {
+          btn.classList.add('wrong');
+        }
+      });
+      
+      if (answer === q.correct) {
+        score++;
+        document.getElementById('score-display').textContent = score;
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        renderQuestion3();
+      }, 1500);
+    }
+
+    function showActivity3Results() {
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px; text-align: center;">
+          ${renderActivityHeader('Action Quiz', '🎯', '#22c55e')}
+          <div class="question-box">
+            <div style="font-size: 3.75rem; margin-bottom: 1rem;">${score >= 5 ? '🏆' : score >= 3 ? '👏' : '💪'}</div>
+            <h3 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem;">Quiz Complete!</h3>
+            <p style="font-size: 1.25rem; color: #d1d5db; margin-bottom: 1.5rem;">You scored ${score} out of ${actionQuestions.length}</p>
+            <button onclick="renderActivity3()" class="btn btn-primary" style="margin-right: 1rem;">Try Again</button>
+            <button onclick="goBack()" class="btn btn-secondary">Back to Menu</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivity4() {
+      currentQuestion = 0;
+      score = 0;
+      renderQuestion4();
+    }
+
+    function renderQuestion4() {
+      if (currentQuestion >= willQuestions.length) {
+        showActivity4Results();
+        return;
+      }
+      
+      const q = willQuestions[currentQuestion];
+      const isYes = Math.random() > 0.5;
+      const correctAnswer = isYes ? q.yesAnswer : q.noAnswer;
+      const wrongAnswer = isYes ? q.noAnswer : q.yesAnswer;
+      const options = [correctAnswer, wrongAnswer].sort(() => Math.random() - 0.5);
+      
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px;">
+          ${renderActivityHeader('Will Questions', '❓', '#f97316')}
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${(currentQuestion / willQuestions.length) * 100}%"></div>
+          </div>
+          <p style="text-align: center; color: #9ca3af; margin-bottom: 0.5rem;">Question ${currentQuestion + 1} of ${willQuestions.length}</p>
+          <div class="question-box">
+            <div style="display: inline-block; padding: 0.5rem 1rem; background: rgba(249, 115, 22, 0.2); border-radius: 9999px; color: #fb923c; font-weight: 700; margin-bottom: 1rem;">
+              Pronoun: ${q.pronoun}
+            </div>
+            <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">${q.question}</p>
+            <p style="color: #9ca3af; margin-bottom: 2rem;">Choose the correct ${isYes ? 'YES' : 'NO'} answer:</p>
+            <div style="display: flex; flex-direction: column; gap: 1rem;" id="options-container">
+              ${options.map(opt => `
+                <button onclick="selectAnswer4('${opt.replace(/'/g, "\\'")}', '${correctAnswer.replace(/'/g, "\\'")}')" class="option-btn">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnswer4(answer, correct) {
+      const buttons = document.querySelectorAll('#options-container button');
+      
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const btnText = btn.textContent.trim();
+        if (btnText === correct) {
+          btn.classList.add('correct');
+        } else if (btnText === answer && answer !== correct) {
+          btn.classList.add('wrong');
+        }
+      });
+      
+      if (answer === correct) {
+        score++;
+        document.getElementById('score-display').textContent = score;
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        renderQuestion4();
+      }, 1500);
+    }
+
+    function showActivity4Results() {
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px; text-align: center;">
+          ${renderActivityHeader('Will Questions', '❓', '#f97316')}
+          <div class="question-box">
+            <div style="font-size: 3.75rem; margin-bottom: 1rem;">${score >= 5 ? '🏆' : score >= 3 ? '👏' : '💪'}</div>
+            <h3 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem;">Quiz Complete!</h3>
+            <p style="font-size: 1.25rem; color: #d1d5db; margin-bottom: 1.5rem;">You scored ${score} out of ${willQuestions.length}</p>
+            <button onclick="renderActivity4()" class="btn btn-primary" style="margin-right: 1rem;">Try Again</button>
+            <button onclick="goBack()" class="btn btn-secondary">Back to Menu</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivity5() {
+      currentQuestion = 0;
+      score = 0;
+      renderScramble();
+    }
+
+    function renderScramble() {
+      if (currentQuestion >= scrambleWords.length) {
+        showActivity5Results();
+        return;
+      }
+      
+      const word = scrambleWords[currentQuestion];
+      
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px;">
+          ${renderActivityHeader('Word Scramble', '🔤', '#eab308')}
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${(currentQuestion / scrambleWords.length) * 100}%"></div>
+          </div>
+          <p style="text-align: center; color: #9ca3af; margin-bottom: 0.5rem;">Word ${currentQuestion + 1} of ${scrambleWords.length}</p>
+          <div class="question-box">
+            <p style="color: #9ca3af; margin-bottom: 1rem;">Unscramble this technology word:</p>
+            <p style="font-size: 2.5rem; font-weight: 700; color: #eab308; margin-bottom: 2rem; letter-spacing: 0.1em;">${word.scrambled.toUpperCase()}</p>
+            <div style="margin-bottom: 1.5rem;">
+              <label for="scramble-input" class="sr-only">Your answer</label>
+              <input type="text" id="scramble-input" class="input-field" style="font-size: 1.5rem; width: 16rem; padding: 1rem;" placeholder="Type your answer..." autocomplete="off" onkeypress="if(event.key==='Enter')checkScramble()">
+            </div>
+            <button onclick="checkScramble()" class="btn btn-primary">Check Answer</button>
+            <div id="scramble-feedback" style="margin-top: 1.5rem;"></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('scramble-input').focus();
+    }
+
+    function checkScramble() {
+      const input = document.getElementById('scramble-input');
+      const feedback = document.getElementById('scramble-feedback');
+      const correct = scrambleWords[currentQuestion].word;
+      
+      input.disabled = true;
+      
+      if (input.value.toLowerCase().trim() === correct) {
+        score++;
+        document.getElementById('score-display').textContent = score;
+        feedback.innerHTML = `<p style="color: #10b981; font-size: 1.25rem; font-weight: 700;">✅ Correct! The word is "${correct}"</p>`;
+      } else {
+        feedback.innerHTML = `<p style="color: #ef4444; font-size: 1.25rem; font-weight: 700;">❌ The correct word was "${correct}"</p>`;
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        renderScramble();
+      }, 2000);
+    }
+
+    function showActivity5Results() {
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px; text-align: center;">
+          ${renderActivityHeader('Word Scramble', '🔤', '#eab308')}
+          <div class="question-box">
+            <div style="font-size: 3.75rem; margin-bottom: 1rem;">${score >= 5 ? '🏆' : score >= 3 ? '👏' : '💪'}</div>
+            <h3 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem;">Activity Complete!</h3>
+            <p style="font-size: 1.25rem; color: #d1d5db; margin-bottom: 1.5rem;">You unscrambled ${score} out of ${scrambleWords.length} words!</p>
+            <button onclick="renderActivity5()" class="btn btn-primary" style="margin-right: 1rem;">Try Again</button>
+            <button onclick="goBack()" class="btn btn-secondary">Back to Menu</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivity6() {
+      currentQuestion = 0;
+      score = 0;
+      renderDragQuestion();
+    }
+
+    function renderDragQuestion() {
+      if (currentQuestion >= dragSentences.length) {
+        showActivity6Results();
+        return;
+      }
+      
+      const q = dragSentences[currentQuestion];
+      const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+      
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px;">
+          ${renderActivityHeader('Drag & Drop', '🎮', '#14b8a6')}
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${(currentQuestion / dragSentences.length) * 100}%"></div>
+          </div>
+          <p style="text-align: center; color: #9ca3af; margin-bottom: 0.5rem;">Sentence ${currentQuestion + 1} of ${dragSentences.length}</p>
+          <div class="question-box">
+            <p style="color: #9ca3af; margin-bottom: 1.5rem;">Drag the correct word to complete the sentence:</p>
+            <p style="font-size: 1.25rem; margin-bottom: 2rem;">
+              ${q.sentence.replace('___', '<span id="drop-target" class="drop-zone"><span style="color: #6b7280;">___</span></span>')}
+            </p>
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;" id="drag-options">
+              ${shuffledOptions.map((opt, i) => `
+                <div class="drag-item" draggable="true" data-word="${opt}" id="drag6-${i}">${opt}</div>
+              `).join('')}
+            </div>
+            <div id="drag-feedback" style="margin-top: 1.5rem;"></div>
+          </div>
+        </div>
+      `;
+      
+      setupActivity6DragDrop(q.answer);
+    }
+
+    function setupActivity6DragDrop(correct) {
+      const dragItems = document.querySelectorAll('#drag-options .drag-item');
+      const dropZone = document.getElementById('drop-target');
+      
+      dragItems.forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.dataset.word);
+          item.classList.add('dragging');
+        });
+        
+        item.addEventListener('dragend', () => {
+          item.classList.remove('dragging');
+        });
+      });
+      
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+      
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('drag-over');
+      });
+      
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        const word = e.dataTransfer.getData('text/plain');
+        
+        dropZone.innerHTML = `<span style="color: #67e8f9; font-weight: 700;">${word}</span>`;
+        dropZone.classList.add('filled');
+        
+        const feedback = document.getElementById('drag-feedback');
+        
+        if (word === correct) {
+          score++;
+          document.getElementById('score-display').textContent = score;
+          dropZone.style.borderColor = '#10b981';
+          dropZone.style.background = 'rgba(16, 185, 129, 0.2)';
+          feedback.innerHTML = `<p style="color: #10b981; font-size: 1.25rem; font-weight: 700;">✅ Correct!</p>`;
+        } else {
+          dropZone.style.borderColor = '#ef4444';
+          dropZone.style.background = 'rgba(239, 68, 68, 0.2)';
+          feedback.innerHTML = `<p style="color: #ef4444; font-size: 1.25rem; font-weight: 700;">❌ The correct answer was "${correct}"</p>`;
+        }
+        
+        dragItems.forEach(item => {
+          item.draggable = false;
+          item.style.opacity = '0.5';
+          item.style.cursor = 'default';
+        });
+        
+        setTimeout(() => {
+          currentQuestion++;
+          renderDragQuestion();
+        }, 2000);
+      });
+    }
+
+    function showActivity6Results() {
+      const container = document.getElementById('activity-container');
+      container.innerHTML = `
+        <div class="container" style="max-width: 800px; text-align: center;">
+          ${renderActivityHeader('Drag & Drop', '🎮', '#14b8a6')}
+          <div class="question-box">
+            <div style="font-size: 3.75rem; margin-bottom: 1rem;">${score >= 5 ? '🏆' : score >= 3 ? '👏' : '💪'}</div>
+            <h3 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem;">Activity Complete!</h3>
+            <p style="font-size: 1.25rem; color: #d1d5db; margin-bottom: 1.5rem;">You got ${score} out of ${dragSentences.length} sentences correct!</p>
+            <button onclick="renderActivity6()" class="btn btn-primary" style="margin-right: 1rem;">Try Again</button>
+            <button onclick="goBack()" class="btn btn-secondary">Back to Menu</button>
+          </div>
+        </div>
+      `;
+    }
+
+    updateUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bf58f0e00c0cfec',t:'MTc2ODY0OTgyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
